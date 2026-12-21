@@ -1,0 +1,29 @@
+Observations = COUNTROWS(Prices)
+
+Cities = DISTINCTCOUNT(Prices[City])
+
+Foods = DISTINCTCOUNT(Prices[Food])
+
+Releases = DISTINCTCOUNT(Prices[Week])
+
+Test rows = COUNT(Prices[Estimate])
+
+Mean price = IF(HASONEVALUE(Prices[Food]), AVERAGE(Prices[Price]), BLANK())
+
+Latest price = CALCULATE([Mean price], KEEPFILTERS(Prices[Week] = MAX(Prices[Week])))
+
+Actual PKR = IF(HASONEVALUE(Prices[Food]), CALCULATE(AVERAGE(Prices[Price]), Prices[Period] = "Test"), BLANK())
+
+Forecast PKR = IF(HASONEVALUE(Prices[Food]), AVERAGE(Prices[Estimate]), BLANK())
+
+Model MAE = AVERAGE(Prices[AbsoluteError])
+
+Baseline MAE = AVERAGE(Prices[BaselineError])
+
+Model RMSE = SQRT(AVERAGE(Prices[SquaredError]))
+
+Observed tomatoes = CALCULATE(AVERAGE(Prices[Price]), KEEPFILTERS(Prices[Product] = "Tomatoes"))
+
+Test actual = CALCULATE(AVERAGE(Prices[Price]), Prices[Period] = "Test", KEEPFILTERS(Prices[Product] = "Tomatoes"))
+
+Test prediction = CALCULATE(AVERAGE(Prices[Estimate]), KEEPFILTERS(Prices[Product] = "Tomatoes"))

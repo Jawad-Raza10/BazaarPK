@@ -1,0 +1,14 @@
+test_report (test_bi.ReportChecks.test_report) ... ok
+test_intervals (test_data.Tests.test_intervals) ... ok
+test_no_future (test_data.Tests.test_no_future) ... ok
+test_original (test_data.Tests.test_original) ... ok
+test_reject (test_data.Tests.test_reject) ... ok
+test_scores (test_data.Tests.test_scores) ... ok
+test_bad_input (test_survey.Survey.test_bad_input) ... ok
+test_median_and_source_date (test_survey.Survey.test_median_and_source_date) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.313s
+
+OK
+PASS: All 60 JavaScript forecasts match Python within 0.000001 PKR.

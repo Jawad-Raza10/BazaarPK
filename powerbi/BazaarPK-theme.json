@@ -1,0 +1,13 @@
+{
+  "name": "BazaarPK",
+  "dataColors": [
+    "#08795D",
+    "#D17522",
+    "#546FC7",
+    "#B24764",
+    "#5E946E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#143D33",
+  "tableAccent": "#08795D"
+}

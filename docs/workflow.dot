@@ -1,0 +1,25 @@
+digraph pipeline {
+ graph [rankdir=TB,bgcolor="white",pad=0.1,nodesep=.38,ranksep=.36,splines=polyline]
+ node [fontname="DejaVu Sans",fontsize=12,margin="0.16,0.11",shape=box,style="rounded,filled",color="#85b7a3",fillcolor="#eff7f2",fontcolor="#113f36"]
+ edge [color="#397361",arrowsize=.65,fontname="DejaVu Sans",fontsize=10,fontcolor="#22493d"]
+ source [label="49 PBS releases\nAppendix A, pages 1–2"]
+ extract [label="Select 5 cities and 12 foods\nRetain price ranges and source URLs"]
+ check [label="Complete keys and\nvalid price ranges?",shape=diamond,style=filled,fillcolor="#fff1dc",color="#d7963b"]
+ reject [label="Stop and review\nsource rows",fillcolor="#fff3eb",color="#de8c62"]
+ unit [label="Convert flour and oil prices\nto PKR per kg or litre"]
+ feats [label="Match dates exactly\nFour prices and a target 7 days later"]
+ split [label="Split by target date\n660 training, 480 validation, 480 test"]
+ learn [label="Fit regressions and random forest\nSelect by validation MAE"]
+ refit [label="Refit on training and validation\nTest against both benchmarks"]
+ app [label="Refit after testing\nExport coefficients to JavaScript"]
+ dash [label="Browser dashboard\n60 estimates and basket totals",fillcolor="#d4f2df"]
+ bi [label="Power BI project\nPrice trends and forecast errors",fillcolor="#d4f2df"]
+ out [label="Join 480 test estimates to\n2,940 observed prices"]
+ source -> extract -> check
+ check -> reject [label="No"]
+ {rank=same;reject;check}
+ check -> unit [label="Yes"]
+ unit -> feats -> split -> learn -> refit
+ refit -> app -> dash
+ refit -> out -> bi
+}
